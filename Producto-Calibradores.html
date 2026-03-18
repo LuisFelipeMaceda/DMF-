@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+
+  <title>UBICACION - DMF INDUSTRIAL</title>
+
+  <!-- Fuente moderna -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; transition: all 0.3s ease; }
+    body { font-family: 'Montserrat', sans-serif; background-color: #fff; color: #333; }
+
+    /* ===== MENU ===== */
+  
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(0,0,0,0.7);
+      z-index: 100;
+      padding: 15px 30px;
+       height: 50px; /* Altura fija para el menú */
+      transition: transform 0.3s ease;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: flex-end;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      padding: 8px 12px;
+      text-transform: uppercase;
+      transition: 0.3s;
+    }
+
+    nav a:hover { background-color: rgba(255,255,255,0.2); border-radius: 5px; }
+
+    nav li { position: relative; }
+
+    .submenu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: rgba(0,0,0,0.8);
+      padding: 10px 0;
+      border-radius: 5px;
+      min-width: 180px;
+    }
+    .submenu a { display: block; padding: 8px 20px; color: #fff; }
+
+    nav li:hover .submenu { display: block; }
+
+    .logo-small {
+      position: fixed;
+      top: 10px;
+      left: 30px;
+      z-index: 101;
+      height: 40px;
+    }
+
+    /* ===== SECCIONES ===== */
+    section {
+      padding: 100px 15% 60px;
+      scroll-margin-top: 100px;
+    }
+
+    section h2 {
+      text-align: center;
+      color: #4b0082;
+      border-bottom: 2px solid #ccc;
+      padding-bottom: 10px;
+      margin-bottom: 40px;
+      font-size: 2rem;
+    }
+
+   
+
+
+
+
+    footer {
+      background-color: #222;
+      color: #ccc;
+      font-family: 'Montserrat', sans-serif;
+      padding: 40px 15%;
+      text-align: left;
+    }
+
+    .footer-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-block {
+      flex: 1 1 200px;
+    }
+
+    .footer-block h3 {
+      color: #fff;
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    .footer-block p {
+      margin-bottom: 5px;
+      line-height: 1.5;
+    }
+
+    .footer-block a {
+      color: #ccc;
+      text-decoration: none;
+    }
+
+    .footer-block a:hover {
+      color: #4b0082;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 0.9rem;
+      color: #999;
+    }
+
+    @media (max-width: 768px) {
+      .footer-container {
+        flex-direction: column;
+        gap: 15px;
+      }
+    }
+
+    /* WhatsApp */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #25d366;
+      color: #fff;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      text-align: center;
+      font-size: 30px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      z-index: 1000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: background 0.3s;
+    }
+
+    .whatsapp-float:hover { background-color: #1ebe57; }
+
+    nav.oculto { transform: translateY(-100%); }
+
+    /* HAMBURGUESA */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      width: 30px;
+      height: 22px;
+      justify-content: space-between;
+    }
+
+    .menu-toggle span {
+      height: 3px;
+      width: 100%;
+      background: #fff;
+      border-radius: 2px;
+    }
+
+    /* ===== NAV FINAL ===== */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(0,0,0,0.7);
+      padding: 15px 30px;
+      z-index: 100;
+      display: flex;
+      justify-content: flex-end;   /* FIX — MENU A LA DERECHA */
+      align-items: center;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    /* MÓVIL */
+    @media (max-width: 768px) {
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .nav-list {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: rgba(0,0,0,0.9);
+        position: absolute;
+        top: 60px;
+        left: 0;
+        padding: 10px 0;
+      }
+
+      .nav-list.active {
+        display: flex;
+      }
+
+      .nav-list li {
+        padding: 10px 0;
+        text-align: center;
+      }
+    }
+
+    footer .footer-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+footer .footer-menu li {
+  margin: 0 10px;
+  position: relative;
+  font-weight: 500;
+}
+
+footer .footer-menu li:not(:last-child)::after {
+  content: "|"; /* separador entre enlaces */
+  color: #555;
+  margin-left: 10px;
+}
+
+footer .footer-menu li a {
+  color: #ddd;
+  text-decoration: none;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+footer .footer-menu li a:hover {
+  color: #4b0082; /* azul elegante en hover */
+  transform: scale(1.05);
+}
+
+footer .footer-copy {
+  font-size: 0.9rem;
+  color: #aaa;
+  margin: 0;
+}
+
+footer .logo {
+  font-weight: 700;
+  color: #4b0082;
+}
+
+
+
+
+/* ===== AJUSTES PARA CELULAR (RESPONSIVE) ===== */
+@media (max-width: 768px) {
+  /* 1. Ajuste de márgenes generales */
+  section {
+    padding: 80px 5% 40px !important; /* Menos espacio a los lados para ganar amplitud */
+  }
+
+  section h2 {
+    font-size: 1.6rem !important;
+    margin-bottom: 25px;
+  }
+
+  /* 2. El mapa se vuelve más alto y fácil de usar */
+  .map-container {
+    padding-bottom: 100% !important; /* Formato cuadrado para que sea más grande al tacto */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  
+
+
+
+
+
+
+
+
+/* ESTILO DEL BOTÓN HAMBURGUESA */
+.menu-toggle {
+  display: block; 
+  width: 30px;
+  height: 22px;
+  position: absolute; /* Asegúrate de que sea absolute o fixed */
+  top: 25px;         /* Distancia desde arriba */
+  right: 15px;        /* Bajamos de 30px a 15px para pegarlo más al borde */
+  cursor: pointer;
+  z-index: 200;       /* Siempre por encima de todo */
+}
+
+.menu-toggle span {
+  display: block;
+  position: absolute;
+  height: 3px;
+  width: 100%;
+  background: #ffffff; /* Color de las rayitas */
+  border-radius: 9px;
+  opacity: 1;
+  left: 0;
+  transform: rotate(0deg);
+  transition: .25s ease-in-out;
+}
+
+/* Posición de las 3 rayitas */
+.menu-toggle span:nth-child(1) { top: 0px; }
+.menu-toggle span:nth-child(2) { top: 8px; }
+.menu-toggle span:nth-child(3) { top: 16px; }
+
+/* ANIMACIÓN A "X" CUANDO ESTÁ ACTIVO */
+.menu-toggle.active span:nth-child(1) {
+  top: 8px;
+  transform: rotate(135deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+  left: -60px;
+}
+
+.menu-toggle.active span:nth-child(3) {
+  top: 8px;
+  transform: rotate(-135deg);
+}
+
+
+
+
+
+
+
+
+
+
+/* Mostrar el botón solo en móviles */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+}
+
+
+/* FUERZA EL MENÚ HACIA LA DERECHA (Copia y pega esto en tu media query) */
+@media (max-width: 768px) {
+  .nav-list {
+    /* 1. Posicionamiento absoluto a la derecha */
+    left: auto !important;      /* Anula cualquier empuje desde la izquierda */
+    right: 0 !important;       /* Lo pega al borde derecho */
+    
+    /* 2. Dimensiones y Estilo */
+    position: fixed;
+    top: 0;
+    height: 100vh;
+    width: 220px;
+    background: rgba(20, 20, 20, 0.95);
+    backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-top: 80px;
+    gap: 10px;
+    z-index: 150;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+
+    /* 3. Animación de entrada desde la derecha */
+    /* El valor 100% positivo significa que se esconde a la derecha de la pantalla */
+    transform: translateX(100%) !important; 
+    opacity: 0;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+  }
+
+  /* 4. Estado activo (Cuando el JS añade la clase .active) */
+  .nav-list.active {
+    transform: translateX(0) !important;
+    opacity: 1;
+  }
+
+  /* Estilo de los enlaces para que se vean modernos */
+  .nav-list li {
+    width: 100%;
+    list-style: none;
+  }
+
+  .nav-list li a {
+    font-size: 1rem;
+    color: #fff;
+    padding: 15px 25px;
+    display: block;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .nav-list li a i {
+    width: 25px;
+    color: #4b0082;
+    margin-right: 10px;
+  }
+}
+
+  /* Asegurar que el botón hamburguesa esté sobre el menú */
+  .menu-toggle {
+    display: block;
+    z-index: 200; 
+    top: 25px;
+    right: 30px;
+  }
+}
+
+
+  /* 4. Footer ordenado verticalmente */
+
+  @media (max-width: 768px){
+  .footer-container {
+    flex-direction: column !important;
+    text-align: center;
+    gap: 25px;
+  }
+
+  .footer-block {
+    flex: 1 1 100%;
+  }
+
+  footer {
+    padding: 25px 15px;   /* menos altura */
+  }
+
+  .footer-container {
+    gap: 10px;            /* antes 20px */
+  }
+
+  .footer-block {
+    margin-bottom: 8px;
+  }
+
+  .footer-block h3 {
+    font-size: 0.95rem;
+    margin-bottom: 4px;
+  }
+
+  .footer-block p,
+  .footer-block a {
+    font-size: 0.85rem;
+    line-height: 1.3;
+  }
+
+  /* MENU DEL FOOTER */
+  footer .footer-menu {
+    gap: 6px;
+    margin-bottom: 15px;
+  }
+
+  footer .footer-menu li {
+    font-size: 0.85rem;
+    margin: 4px 6px;
+  }
+
+  footer .footer-menu li::after {
+    margin-left: 6px;
+  }
+
+  /* TEXTO FINAL */
+  .footer-bottom {
+    font-size: 0.75rem;
+    margin-top: 10px;
+  }
+}
+
+  /* 5. Ajuste del Logo */
+  .logo-small {
+    left: 15px;
+    height: 35px;
+  }
+}
+}
+
+
+
+
+
+/*productossssssssssssssssssssssss*/ 
+/* ===== CONTENEDOR GENERAL ===== */
+#productos{
+    padding:120px 20px 60px; /* menos espacio lateral */
+    max-width:1600px; /* más ancho general */
+    margin:auto;
+}
+
+.titulo-productos{
+    text-align:center;
+    margin-bottom:40px;
+    color:#4b0082;
+}
+
+/* ===== ESTRUCTURA TIENDA ===== */
+.contenedor-tienda{
+    display:grid;
+    grid-template-columns:260px 1fr;
+    gap:40px;
+}
+
+/* ===== FILTROS ===== */
+.filtros-lateral{
+    background:#fff;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+    height:fit-content;
+    position:sticky;
+    top:100px;
+}
+
+.filtros-lateral h3{
+    margin-bottom:20px;
+    color:#4b0082;
+}
+
+.filtros-lateral label{
+    display:flex;
+    flex-direction:column;
+    margin-bottom:20px;
+    font-size:14px;
+    font-weight:600;
+}
+
+.filtros-lateral select{
+    margin-top:6px;
+    padding:10px;
+    border-radius:10px;
+    border:1px solid #ddd;
+}
+
+.filtros-lateral button{
+    width:100%;
+    padding:12px;
+    background:#4b0082;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.filtros-lateral button:hover{
+    background:#360061;
+}
+
+/* ===== GALERÍA ===== */
+.catalogo{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap:20px;
+}
+
+/* ===== TARJETA PRODUCTO ===== */
+.producto{
+    background:#E4E4E4;
+    width: 100%;
+    max-width: 350px;
+    margin: auto;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+    padding:15px;
+    transition:0.3s;
+    min-height: 360px;
+}
+
+.producto:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.producto img{
+    width:100%;
+    height:auto;
+    max-height:180px;
+    object-fit:contain;
+}
+
+.producto h3{
+    font-size:18px;
+    margin-bottom:8px;
+}
+
+.producto p{
+    font-size:14px;
+    color:#777;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+    .contenedor-tienda{
+        grid-template-columns:1fr;
+    }
+    .filtros-lateral{
+        position:relative;
+        top:0;
+    }
+}
+
+
+
+
+.submenu li a:hover i {
+  transform: translateX(5px);
+  transition: 0.3s ease;
+}
+
+/* Para posicionamiento */
+.nav-list li {
+  position: relative;
+}
+
+/* Submenu oculto */
+.submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #111; /* cambia al color de tu menú */
+  list-style: none;
+  padding: 10px 0;
+  margin: 0;
+  min-width: 200px;
+  border-radius: 8px;
+
+  /* Animación suave */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+}
+
+/* Mostrar hacia abajo */
+.dropdown:hover .submenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Links del submenu */
+.submenu li a {
+  display: block;
+  padding: 10px 15px;
+  color: white;
+  text-decoration: none;
+}
+
+/* Hover elegante */
+.submenu li a:hover {
+  background: #333;
+}
+
+
+
+@media (max-width: 768px){
+
+  .contenedor-tienda{
+    grid-template-columns:1fr;
+    gap:20px;
+  }
+
+  .filtros-lateral{
+    position: relative;
+    top: 0;
+    width: 100%;
+    padding: 20px;
+  }
+
+}
+
+@media (max-width: 768px){
+
+  .especificaciones{
+    flex-direction: column;
+    gap:10px;
+  }
+
+  .columna:first-child{
+    border-right: none;
+    padding-right: 0;
+  }
+
+  .columna:last-child{
+    padding-left: 0;
+  }
+
+}
+
+@media (max-width: 768px){
+
+  #productos{
+    padding:90px 15px 40px;
+  }
+
+  .producto h3{
+    font-size:16px;
+  }
+
+  .producto p{
+    font-size:13px;
+  }
+
+}
+  </style>
+</head>
+<body>
+
+  <!-- LOGO -->
+  <img src="logo.png" alt="Logo DMF Industrial" class="logo-small">
+
+  <!-- MENU -->
+  <nav>
+    <div class="menu-toggle" id="mobile-menu">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+    <!-- FIX #1: Se agregó class="nav-list" -->
+    <ul class="nav-list">
+      <li><a href="index.html#inicio"><i class="fa fa-home"></i> Inicio</a></li>
+
+      <li>
+        <a href="fixturaspagina.html"><i class="fa fa-cogs"></i> Servicios</a>
+     </li>
+
+<li class="dropdown">
+  <a href="productos.html">
+    <i class="fa fa-plug"></i> productos</a>
+
+  <ul class="submenu">
+  <li><a href="Producto-Basculas.html">Basculas <i class="fa fa-angle-double-right"></i></a></li>
+  <li><a href="Producto-Calibradores.html">Calibradores <i class="fa fa-angle-double-right"></i></a></li>
+  <li><a href="Producto-Micrometros.html">Micrometros <i class="fa fa-angle-double-right"></i></a></li>
+  <li><a href="Producto-Indicadores.html">Indicadores <i class="fa fa-angle-double-right"></i></a></li>
+</ul>
+</li>
+      <li><a href="index.html#sobre-nosotros"><i class="fa fa-users"></i> Nosotros</a></li>
+      <li><a href="index.html#contacto"><i class="fa fa-envelope"></i> Contacto</a></li>
+      <li><a href="ubicacion.html"><i class="fa fa-map-marker-alt"></i> Ubicación</a></li>
+    </ul>
+  </nav>
+
+<section id="productos">
+<h1 class="titulo-productos">Calibradores</h1>
+<div class="contenedor-tienda">
+
+
+<!-- FILTROS -->
+<aside class="filtros-lateral">
+
+<h3>Filtrar</h3>
+
+<label>Tipo
+<select id="tipo">
+<option value="">Todas</option>
+<option value="digital">Digital</option>
+<option value="analogo">Analogo</option>
+</select>
+</label>
+
+<label>Precio
+<select id="precio">
+<option value="">Todos</option>
+<option value="menor">De menor a mayor</option>
+<option value="mayor">De mayor a menor</option>
+</select>
+</label>
+
+<label>Alfabéticamente
+<select id="alfa">
+<option value="">Todas</option>
+<option value="az">A-Z</option>
+<option value="za">Z-A</option>
+</select>
+</label>
+
+<button onclick="filtrar()">Aplicar filtros</button>
+
+</aside>
+
+<!-- GALERÍA -->
+<div class="catalogo" id="catalogo">
+
+<!-- PRODUCTOS -->
+<div class="producto" data-tipo="digital" data-precio="24">
+<img src="cali1.png">
+<h3>Calibrador de baja fuerza 573-291-30</h3>
+<p>Altura de dígitos: 9 mm (alivio de fatiga visual, pantalla LCD gran contraste)</p>
+</div>
+
+<div class="producto" data-tipo="digital" data-precio="16">
+<img src="cali2.png">
+<h3>Calibrador Digimatic ABSOLUTE serie 500-171-30</h3>
+<p>Intervalo 0-6 pulg. Ajuste fino con rodillo, puntas de carburo para medición de exterirores.</p>
+</div>
+
+<div class="producto" data-tipo="digital" data-precio="17">
+<img src="cali3.png">
+<h3>Calibrador Digimatic ABSOLUTE serie 500-173-30</h3>
+<p>Intervalo de 0-12 pulgadas, ajuste fino con rodillo.</p>
+</div>
+
+<div class="producto" data-tipo="digital" data-precio="18">
+<img src="cali4.png">
+<h3>Calibrador Digimatic ABSOLUTE serie 500-195-30</h3>
+<p>Intervalo 0-4 pulgadas, ajuste fino con rodillo.</p>
+</div>
+
+<div class="producto" data-tipo="digital" data-precio="19">
+<img src="cali5.png">
+<h3>Calibrador Digimatic ABSOLUTE serie 500-197-30</h3>
+<p>Intervalo 0-8 pulgadas, ajuste fino con rodillo.</p>
+</div>
+
+<div class="producto" data-tipo="digital" data-precio="20">
+<img src="cali6.png">
+<h3>Calibrador Digimatic ABSOLUTE serie 500-753-20</h3>
+<p>Mitutoyo</p>
+</div>
+
+<div class="producto" data-tipo="digital" data-precio="7">
+<img src="cali7.png">
+<h3>Vernier – Caliper Digital – 500-195-20</h3>
+<p>Vernier digital de 0 a 4 pulgadas con barra de dimensión de profundidad tipo varilla con rodillo para pulgar.</p>
+</div>
+
+<div class="producto" data-tipo="digital" data-precio="6">
+<img src="cali8.png">
+<h3>Vernier – Digimatic Caliper – 500-193-30</h3>
+<p>Vernier digital de 0 a 12 pulgadas con barra de dimensión de profundidad tipo cuchilla con rodillo para pulgar.</p>
+</div>
+
+<div class="producto" data-tipo="digital" data-precio="8">
+<img src="cali9.png">
+<h3>Vernier – Digimatic Caliper – 500-196-30</h3>
+<p>Vernier digital de 0 a 6 pulgadas con barra de dimensión de profundidad tipo cuchilla con rodillo para pulgar.</p>
+</div>
+
+<div class="producto" data-tipo="digital" data-precio="5">
+<img src="cali10.png">
+<h3>Vernier – Digimatic Caliper 12″ / 300mm SPC – 500-173</h3>
+<p>Vernier digital de 0 a 12 pulgadas con barra de dimensión de profundidad tipo cuchilla con rodillo para pulgar. Con Salida SPC.</p>
+</div>
+
+<div class="producto" data-tipo="digital" data-precio="2">
+<img src="cali11.png">
+<h3>Vernier – Digimatic Caliper 4″/100mm – 500-170-30</h3>
+<p>Vernier digital de 0 a 4 pulgadas con barra de dimensión de profundidad tipo varilla con rodillo para pulgar. Con Salida SPC.</p>
+</div>
+
+<div class="producto" data-tipo="digital" data-precio="4">
+<img src="cali12.png">
+<h3>Vernier – Caliper c/salida – 500-172-20</h3>
+<p>Vernier digital de 0 a 8 pulgadas con barra de dimensión de profundidad tipo cuchilla con rodillo para pulgar. Con Salida SPC</p>
+</div>
+
+<div class="producto" data-tipo="digital" data-precio="10">
+<img src="cali13.png">
+<h3>Vernier – Caliper Digimatic 24″/600mm – 500-506-10</h3>
+<p>Vernier digital de 0 a 24 pulgadas con rodillo para pulgar.</p>
+</div>
+
+<div class="producto" data-tipo="digital" data-precio="12">
+<img src="cali14.png">
+<h3>Vernier – Caliper Digimatic 6″/150mm IP67 – 500-752-10</h3>
+<p>Vernier de 0 a 6 pulgadas con barra de dimensión de profundidad tipo cuchilla con rodillo.</p>
+</div>
+
+<div class="producto" data-tipo="digital" data-precio="3">
+<img src="cali15.png">
+<h3>Vernier – Caliper Digimatic SPC – 500-171-20</h3>
+<p>Vernier digital de 0 a 6 pulgadas con barra de dimensión de profundidad tipo cuchilla con rodillo para pulgar. Con Salida SPC.</p>
+</div>
+
+<div class="producto" data-tipo="digital" data-precio="1">
+<img src="cali16.png">
+<h3>Vernier – Caliper Digital – Puntas Carburo – 0 a 6″ – 500-160-30</h3>
+<p>Vernier digital de 0 a 6 pulgadas con puntas de carburo para medición de exterior e interior</p>
+</div>
+
+<div class="producto" data-tipo="digital" data-precio="13">
+<img src="cali17.png">
+<h3>Vernier – Caliper Digital 0-12″ IP67 – 500-754-10</h3>
+<p>Vernier de 0 a 12 pulgadas con barra de dimensión de profundidad tipo cuchilla con rodillo.</p>
+</div>
+
+<div class="producto" data-tipo="digital" data-precio="11">
+<img src="cali18.png">
+<h3>Vernier – Digimatic Caliper 40″/1000MM – 500-507-10</h3>
+<p>Vernier digital de 0 a 40 pulgadas con rodillo para pulgar.</p>
+</div>
+
+<div class="producto" data-tipo="digital" data-precio="15">
+<img src="cali19.png">
+<h3>Vernier – Digimatic Caliper 6″ / 150mm SPC 500-171-30</h3>
+<p>Vernier digital de 0 a 6 pulgadas con barra de dimensión de profundidad tipo cuchilla con rodillo para pulgar. Con salida de datos.</p>
+</div>
+
+<div class="producto" data-tipo="digital" data-precio="14">
+<img src="cali20.png">
+<h3>Vernier – Digimatic Caliper 8″ / 150mm SPC 500-172-30</h3>
+<p>Vernier digital de 0 a 8 pulgadas con barra de dimensión de profundidad tipo cuchilla con rodillo para pulgar. Con salida de datos.</p>
+</div>
+
+<div class="producto" data-tipo="digital" data-precio="9">
+<img src="cali21.png">
+<h3>Vernier – Digimatic Caliper 8″/200mm – 500-197-20</h3>
+<p>Vernier digital de 0 a 8 pulgadas con barra de dimensión de profundidad tipo cuchilla con rodillo para pulgar.</p>
+</div>
+
+<div class="producto" data-tipo="analogo" data-precio="21">
+<img src="cali22.png">
+<h3>Calibrador de carátula 505-742</h3>
+<p>Intervalo de 0-6 pulgadas.</p>
+</div>
+
+<div class="producto" data-tipo="analogo" data-precio="22">
+<img src="cali23.png">
+<h3>Calibrador de carátula serie 505-743</h3>
+<p>Intervalo de 0-8 pulgadas.</p>
+</div>
+
+<div class="producto" data-tipo="analogo" data-precio="23">
+<img src="cali24.png">
+<h3>Calibrador de carátula serie 505-746</h3>
+<p>Intervalo de 0-12 pulgadas.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-block">
+        <h3>Correo de Ventas</h3>
+        <p><i class="fa fa-envelope"></i> <a href="mailto:ventas@dmfindustrial.com.mx">ventas@dmfindustrial.com.mx</a></p>
+      </div>
+      <div class="footer-block">
+        <h3>Correo de Compras</h3>
+        <p><i class="fa fa-envelope"></i> <a href="mailto:compras@dmfindustrial.com.mx">compras@dmfindustrial.com.mx</a></p>
+      </div>
+      <div class="footer-block">
+        <h3>Teléfono</h3>
+        <p><i class="fa fa-phone"></i> <a href="tel:+526649826185">664 982 6185</a></p>
+      </div>
+      <div class="footer-block">
+        <h3>Dirección</h3>
+        <p><i class="fa fa-map-marker-alt"></i> Lago Ness 19301, El Lago, 22210 Tijuana, B.C.</p>
+      </div>
+    </div> <br></br><br></br>
+
+<ul class="footer-menu">
+ <li><a href="index.html#inicio">Inicio</a></li>
+  <li><a href="fixturaspagina.html">Servicios</a></li>
+   <li><a href="index.html#sobre-nosotros">Nosotros</a></li>
+    <li><a href="index.html#contacto">Contacto</a></li>
+     <li><a href="ubicacion.html">Ubicación</a></li>
+   </ul>
+
+    <div class="footer-bottom">
+      &copy; 2025-2026 <span class="logo">DMF Industrial</span>. Todos los derechos reservados.
+    </div>
+  </footer>
+
+  <!-- WhatsApp -->
+  <a href="https://wa.me/526648577464" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <script>
+    let lastScroll = 0;
+    const navMenu = document.querySelector('nav');
+
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+
+      if (currentScroll > lastScroll && currentScroll > 50) {
+        navMenu.classList.add('oculto');
+      } else {
+        navMenu.classList.remove('oculto');
+      }
+
+      lastScroll = currentScroll;
+    });
+
+  
+const menuToggle = document.getElementById("mobile-menu");
+  const navList = document.querySelector(".nav-list");
+
+  menuToggle.addEventListener("click", function() {
+    // Esto abre/cierra el menú
+    navList.classList.toggle("active");
+    // Esto activa la animación de la X
+    this.classList.toggle("active");
+  });
+
+
+
+
+
+
+
+
+
+
+
+function filtrar(){
+
+let tipo = document.getElementById("tipo").value;
+let precio = document.getElementById("precio").value;
+let alfa = document.getElementById("alfa").value;
+
+let catalogo = document.getElementById("catalogo");
+let productos = Array.from(catalogo.querySelectorAll(".producto"));
+
+/* FILTRAR POR TIPO */
+
+productos.forEach(p=>{
+
+let tipoProducto = p.dataset.tipo;
+
+if(tipo === "" || tipoProducto === tipo){
+p.style.display="block";
+}else{
+p.style.display="none";
+}
+
+});
+
+
+/* ORDENAR POR PRECIO */
+
+if(precio==="menor"){
+
+productos.sort((a,b)=>{
+
+return a.dataset.precio - b.dataset.precio;
+
+});
+
+}
+
+if(precio==="mayor"){
+
+productos.sort((a,b)=>{
+
+return b.dataset.precio - a.dataset.precio;
+
+});
+
+}
+
+
+/* ORDENAR ALFABÉTICAMENTE */
+
+if(alfa==="az"){
+
+productos.sort((a,b)=>{
+
+let nombreA = a.querySelector("h3").textContent.toLowerCase();
+let nombreB = b.querySelector("h3").textContent.toLowerCase();
+
+return nombreA.localeCompare(nombreB);
+
+});
+
+}
+
+if(alfa==="za"){
+
+productos.sort((a,b)=>{
+
+let nombreA = a.querySelector("h3").textContent.toLowerCase();
+let nombreB = b.querySelector("h3").textContent.toLowerCase();
+
+return nombreB.localeCompare(nombreA);
+
+});
+
+}
+
+
+/* REORDENAR PRODUCTOS */
+
+productos.forEach(p=>catalogo.appendChild(p));
+
+}
+  </script>
+
+</body>
+</html>

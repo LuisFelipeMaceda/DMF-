@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="apple-touch-icon" href="/favicon.ico">
+  <title>DMF Industrial | Fixturas, Metrología, Maquinado y Diseño Industrial | Tijuana, B.C. </title>
+
+  <!-- Fuente moderna -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+
+  <link rel="stylesheet" href="estiloindex.css">
+
+<style>
+/* FOOTER COMPACTO EN CELULAR */
+@media (max-width: 768px) {
+  footer {
+    padding: 30px 5% 20px 5% !important; /* Menos espacio arriba/abajo */
+    text-align: center !important; /* Centramos todo para que se vea ordenado */
+  }
+
+  .footer-container {
+    flex-direction: column;
+    gap: 12px !important; /* Mucho menos espacio entre bloques de contacto */
+  }
+
+  .footer-block {
+    flex: 1 1 auto;
+    margin-bottom: 5px;
+  }
+
+  .footer-block h3 {
+    margin-bottom: 2px !important; /* Títulos pegados a su texto */
+    font-size: 0.95rem;
+  }
+
+  .footer-block p {
+    margin-bottom: 0 !important;
+    line-height: 1.2;
+    font-size: 0.85rem;
+  }
+
+  footer {
+    padding: 25px 15px;   /* menos altura */
+  }
+
+  .footer-container {
+    gap: 10px;            /* antes 20px */
+  }
+
+  .footer-block {
+    margin-bottom: 8px;
+  }
+
+  .footer-block h3 {
+    font-size: 0.95rem;
+    margin-bottom: 4px;
+  }
+
+  .footer-block p,
+  .footer-block a {
+    font-size: 0.85rem;
+    line-height: 1.3;
+  }
+
+  /* MENU DEL FOOTER */
+  footer .footer-menu {
+    gap: 6px;
+    margin-bottom: 15px;
+  }
+
+  footer .footer-menu li {
+    font-size: 0.85rem;
+    margin: 4px 6px;
+  }
+
+  footer .footer-menu li::after {
+    margin-left: 6px;
+  }
+
+  /* TEXTO FINAL */
+  .footer-bottom {
+    font-size: 0.75rem;
+    margin-top: 10px;
+  }
+}
+
+
+
+.MVV {
+    padding: 60px 20px;
+    background-color: #222; 
+}
+
+.contenedor {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    .columna {
+        flex: 1;
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+
+    .columna h2 {
+        margin-bottom: 15px;
+        font-size: 25px;
+    }
+
+    .columna p {
+        font-size: 20px;
+        color: #555;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .contenedor {
+            flex-direction: column;
+        }
+    }
+</style>
+
+</head>
+
+
+<body>
+
+ <header>
+<img src="fondoindex.jpg" alt="fondo_index" class="fondo__index">
+
+
+  <img src="logo.png" alt="Logo DMF Industrial" class="logo-small">
+ <nav>
+
+  <div class="menu-toggle" id="mobile-menu">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+  <ul class="nav-list">
+  <li><a href="#inicio"><i class="fa fa-home"></i> Inicio</a></li>
+  <li><a href="fixturaspagina.html"><i class="fa fa-cogs"></i> Servicios</a></li>
+
+<li class="dropdown">
+  <a href="productos.html">
+    <i class="fa fa-plug"></i> Productos</a>
+
+  <ul class="submenu">
+  <li><a href="Producto-Basculas.html">Basculas <i class="fa fa-angle-double-right"></i></a></li>
+  <li><a href="Producto-Calibradores.html">Calibradores <i class="fa fa-angle-double-right"></i></a></li>
+  <li><a href="Producto-Micrometros.html">Micrometros <i class="fa fa-angle-double-right"></i></a></li>
+  <li><a href="Producto-Indicadores.html">Indicadores <i class="fa fa-angle-double-right"></i></a></li>
+</ul>
+</li>
+  
+  <li><a href="#sobre-nosotros"><i class="fa fa-users"></i> Nosotros</a></li>
+  <li><a href="#contacto"><i class="fa fa-envelope"></i> Contacto</a></li>
+  <li><a href="ubicacion.html"><i class="fa fa-map-marker-alt"></i> Ubicación</a></li>
+</ul>
+</nav>
+
+
+  <div class="hero-content">
+    <img src="ppp.png" alt="Logo DMF Industrial">
+   
+  </div>
+</header>
+
+
+  <!-- SOBRE NOSOTROS -->
+  <section id="sobre-nosotros">
+    <div class="imagen-animada">
+      <img src="imagen-nosotros.jpg" alt="Sobre Nosotros">
+    </div>
+    <div class="texto-animado texto">
+      <h2>Sobre Nosotros</h2>
+      <p><strong>DMF Industrial</strong> cuenta con un equipo técnico especializado en metrología y control de calidad. Nuestra experiencia nos permite asesorar a cada cliente para seleccionar las mejores herramientas y equipos según sus necesidades. Apostamos por la innovación, la precisión y la confianza.</p>
+    </div>
+  </section>
+
+
+<!-- POR QUÉ ELEGIRNOS -->
+<section id="elegirnos">
+  <h2>¿Por qué elegirnos?</h2>
+
+  <div class="elegirnos-contenedor">
+    
+    <!-- Imagen Izquierda -->
+    <div class="elegirnos-img">
+      <img src="elegirnos.jpg" alt="Por qué elegir DMF Industrial">
+    </div>
+
+    <!-- Texto Derecha -->
+    <div class="elegirnos-texto">
+      <h3>¿Por qué elegir DMF Industrial?</h3>
+
+      <div class="razones">
+        <div class="razon">
+          <i class="fa fa-check"></i>
+          <div>
+            <h4>Precisión y calidad</h4>
+            <p>Garantizamos la máxima precisión en cada pieza.</p>
+          </div>
+        </div>
+
+        <div class="razon">
+          <i class="fa fa-forward"></i>
+          <div>
+            <h4>Rapidez y eficiencia</h4>
+            <p>Cumplimos con tus plazos de entrega.</p>
+          </div>
+        </div>
+
+        <div class="razon">
+          <i class="fa fa-tag"></i>
+          <div>
+            <h4>Costos competitivos</h4>
+            <p>Servicios de alta calidad a precios accesibles.</p>
+          </div>
+        </div>
+
+        <div class="razon">
+          <i class="fa fa-headphones"></i>
+          <div>
+            <h4>Soporte técnico</h4>
+            <p>Asistencia profesional en cada etapa del proyecto.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+  <!-- MISION, VISION Y VALORES -->
+<section class="MVV">
+    <div class="contenedor">
+        
+        <div class="columna">
+            <h2>Visión</h2>
+            <p>Ser líderes en soluciones innovadoras de diseño y calibración, garantizando precisión, calidad y eficiencia para impulsar el desarrollo tecnológico y la confianza de nuestros clientes en los diversos sectores industriales.</p>
+        </div>
+
+        <div class="columna">
+            <h2>Misión</h2>
+            <p>Ofrecer servicios de diseño y calibración con los más altos estándares de calidad, con un equipo altamente profesional y capacitado, para asegurar la precisión, confiabilidad y satisfacción de nuestros clientes en cada proyecto.</p>
+        </div>
+
+        <div class="columna">
+            <h2>Valores</h2>
+            <p>•  Calidad <br>
+• Responsabilidad<br>
+• Compromiso<br>
+• Confiabilidad<br>
+• Innovación <br>
+• Precisión<br> 
+</p>
+        </div>
+
+    </div>
+</section>
+
+
+
+  <!-- FIXTURAS DESTACADAS -->
+  <div id="banner-titulo">Una muestra de las soluciones que DMF Industrial tiene para ti</div>
+  <section id="banner-fixturas">
+    <div class="slider">
+      <div class="slide-container" id="slideContainer">
+        <div class="slide"><img src="fondofictura.jpg" alt="Fixtura 1" 
+          onclick="window.location.href='fixturaspagina.html'"></div>
+        <div class="slide"><img src="fondofictura2.jpg" alt="Fixtura 2"
+          onclick="window.location.href='fixturaspagina.html#medicas'"></div>
+        <div class="slide"><img src="fondofictura3.jpg" alt="Fixtura 3"
+          onclick="window.location.href='fixturaspagina.html#servicios'"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- EQUIPO -->
+  <section id="equipo">
+    <h2>Nuestro Equipo</h2>
+    <div class="equipo-lista">
+      <div class="miembro"><img src="persona1.jpg" alt="Francisco Nava"><h3>Francisco Nava</h3><p>General Manager</p></div>
+      <div class="miembro"><img src="persona2.jpg" alt="Jose Comezaña"><h3>Jose Comezaña</h3><p>Quality Process Engineer</p></div>
+      <div class="miembro"><img src="persona3.jpg" alt="Luis Batalla"><h3>Luis Batalla</h3><p>Técnico en programación</p></div>
+      <div class="miembro"><img src="persona4.jpg" alt="Alejandro Nava"><h3>Alejandro Nava</h3><p>Soporte de ventas</p></div>
+    </div>
+  </section>
+
+
+<!-- PREGUNTAS FRECUENTES -->
+<section id="faq">
+  <h2>Preguntas Frecuentes</h2>
+
+  <div class="faq-container">
+
+    <div class="faq-item">
+      <button class="faq-question">
+        <h3>¿Cómo puedo solicitar una cotización?</h3>
+<i class="fa fa-chevron-down arrow"></i>
+      </button>
+      <div class="faq-answer">
+        <p>Puede solicitar una cotización mediante nuestro formulario que se encuentra en la parte de abajo, o bien, solo basta con dar un clic en nustros correos o en el boton de WhatsApp proporcionando la mayor cantidad de información posible sobre su proyecto</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        <h3>¿En cuánto tiempo entregan un proyecto?</h3>
+<i class="fa fa-chevron-down arrow"></i>
+      </button>
+      <div class="faq-answer">
+        <p>Los tiempos de entrega dependen de la complejidad y alcance del proyecto. Una vez analizado el requerimiento, se proporciona un tiempo estimado claro y realista.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        <h3>¿Realizan trabajos personalizados?</h3>
+<i class="fa fa-chevron-down arrow"></i>
+      </button>
+      <div class="faq-answer">
+        <p>Sí. Todos nuestros proyectos se desarrollan de manera personalizada, ya sea a partir de planos, muestras físicas o requerimientos específicos del cliente.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        <h3>¿Trabajan bajo acuerdos de confidencialidad?</h3>
+<i class="fa fa-chevron-down arrow"></i>
+      </button>
+      <div class="faq-answer">
+        <p>Sí. Respetamos la confidencialidad de la información y proyectos de nuestros clientes, y podemos trabajar bajo acuerdos de confidencialidad si así se requiere.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        <h3>¿Garantizan la calidad de sus trabajos?</h3>
+<i class="fa fa-chevron-down arrow"></i>
+      </button>
+      <div class="faq-answer">
+        <p>Nos comprometemos a cumplir con las especificaciones acordadas y a entregar soluciones que satisfagan los estándares de calidad requeridos por cada proyecto.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <h2>Contáctanos para realizar tu cotización</h2>
+
+<div class="dmf-contact-wrapper">
+  <p class="dmf-subtitle">
+    Déjanos tus datos y nos pondremos en contacto contigo
+  </p>
+
+  <form class="dmf-form" action="guardar_contacto.php" method="POST">
+
+    <div class="dmf-field">
+      <input type="text" name="nombre" required>
+      <label>Nombre completo</label>
+    </div>
+
+    <div class="dmf-field">
+      <input type="email" name="correo" required>
+      <label>Correo electrónico</label>
+    </div>
+
+    <div class="dmf-field">
+      <input type="text" name="empresa">
+      <label>Empresa</label>
+    </div>
+
+    <!-- NUEVO: ASUNTO -->
+    <div class="dmf-field">
+      <input type="text" name="asunto" required>
+      <label>Asunto</label>
+    </div>
+
+    <!-- MENSAJE -->
+    <div class="dmf-field">
+      <textarea name="mensaje" required></textarea>
+      <label>Mensaje</label>
+    </div>
+
+    <button type="submit" class="dmf-btn">
+      Enviar mensaje
+    </button>
+
+    <small class="dmf-privacy">
+      🔒 Tus datos están protegidos y no serán compartidos
+    </small>
+
+  </form>
+</div>
+  </section>
+
+
+<!--LOGOS EMPRESAS-->
+<section class="logos">
+  <h2>Empresas que confían en DMF Industrial</h2>
+  <div class="logos-wrapper">
+
+    <!-- BLOQUE 1 -->
+    <div class="logos-track">
+      <img src="empresa1.png" alt="">
+      <img src="empresa2.png" alt="">
+      <img src="empresa3.png" alt="">
+      <img src="empresa4.png" alt="">
+      <img src="empresa5.png" alt="">
+    </div>
+
+    <!-- BLOQUE 2 (IDÉNTICO) -->
+    <div class="logos-track">
+      <img src="empresa1.png" alt="">
+      <img src="empresa2.png" alt="">
+      <img src="empresa3.png" alt="">
+      <img src="empresa4.png" alt="">
+      <img src="empresa5.png" alt="">
+    </div>
+
+  </div>
+</section>
+
+
+<section class="logos reverse">
+  <div class="logos-wrapper">
+    <div class="logos-track">
+      <img src="empresa6.png">
+      <img src="empresa7.png">
+    </div>
+
+    <div class="logos-track">
+      <img src="empresa6.png">
+      <img src="empresa7.png">
+    </div>
+  </div>
+</section>
+
+   <!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-block">
+        <h3>Correo de Ventas</h3>
+        <p><i class="fa fa-envelope"></i> <a href="mailto:ventas@dmfindustrial.com.mx">ventas@dmfindustrial.com.mx</a></p>
+      </div>
+      <div class="footer-block">
+        <h3>Correo de Compras</h3>
+        <p><i class="fa fa-envelope"></i> <a href="mailto:compras@dmfindustrial.com.mx">compras@dmfindustrial.com.mx</a></p>
+      </div>
+      <div class="footer-block">
+        <h3>Teléfono</h3>
+        <p><i class="fa fa-phone"></i> <a href="tel:+526649826185">664 982 6185</a></p>
+      </div>
+      <div class="footer-block">
+        <h3>Dirección</h3>
+        <p><i class="fa fa-map-marker-alt"></i> Lago Ness 19301, El Lago, 22210 Tijuana, B.C.</p>
+      </div>
+    </div> <br></br><br></br>
+
+<ul class="footer-menu">
+ <li><a href="index.html#inicio">Inicio</a></li>
+  <li><a href="fixturaspagina.html">Servicios</a></li>
+   <li><a href="index.html#sobre-nosotros">Nosotros</a></li>
+    <li><a href="index.html#contacto">Contacto</a></li>
+     <li><a href="ubicacion.html">Ubicación</a></li>
+   </ul>
+
+    <div class="footer-bottom">
+      &copy; 2025-2026 <span class="logo">DMF Industrial</span>. Todos los derechos reservados.
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+<a href="https://wa.me/526648577464" class="whatsapp-float" target="_blank" title="Chatea con nosotros por WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+
+  <button id="topBtn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">&#8679;</button>
+
+  <script>
+    // ===== ANIMACIÓN SOBRE NOSOTROS =====
+    const sobreAnimElements = document.querySelectorAll('.imagen-animada, .texto-animado');
+    const sobreObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible-anim');
+          sobreObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    sobreAnimElements.forEach(el => sobreObserver.observe(el));
+
+    // ===== ANIMACIÓN DESPLIEGUE SERVICIOS =====
+    const servicios = document.querySelectorAll('.servicio');
+    servicios.forEach(servicio => {
+      servicio.addEventListener('click', () => {
+        servicio.classList.toggle('active');
+      });
+    });
+
+    // ===== SCROLL ANIMACIÓN SERVICIOS =====
+    const observerServicios = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+          observerServicios.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    servicios.forEach(serv => observerServicios.observe(serv));
+
+    // ===== SLIDER AUTOMÁTICO DE FIXTURAS =====
+    const slideContainer = document.getElementById('slideContainer');
+    const slides = document.querySelectorAll('#slideContainer .slide');
+    let currentIndex = 0;
+
+    setInterval(() => {
+      currentIndex = (currentIndex + 1) % slides.length;
+      slideContainer.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }, 7000);
+
+
+
+    let lastScroll = 0;
+const navMenu = document.querySelector('nav');
+
+window.addEventListener('scroll', () => {
+  const currentScroll = window.pageYOffset;
+
+  if (currentScroll > lastScroll && currentScroll > 50) {
+    // Scrolleando hacia abajo
+    navMenu.classList.add('oculto');
+  } else {
+    // Scrolleando hacia arriba
+    navMenu.classList.remove('oculto');
+  }
+
+  lastScroll = currentScroll;
+});
+
+
+
+
+/* MENU MÓVIL */
+   const menuToggle = document.getElementById("mobile-menu");
+const navList = document.querySelector(".nav-list");
+
+menuToggle.addEventListener("click", () => {
+  navList.classList.toggle("active");
+  menuToggle.classList.toggle("active");
+});
+
+
+
+
+
+
+  const faqQuestions = document.querySelectorAll(".faq-question");
+
+  faqQuestions.forEach(question => {
+    question.addEventListener("click", () => {
+      const answer = question.nextElementSibling;
+      const arrow = question.querySelector(".arrow");
+
+      if (answer.style.maxHeight) {
+        answer.style.maxHeight = null;
+        arrow.style.transform = "rotate(0deg)";
+      } else {
+        answer.style.maxHeight = answer.scrollHeight + "px";
+        arrow.style.transform = "rotate(180deg)";
+      }
+    });
+  });
+
+  </script>
+</body>
+</html>
